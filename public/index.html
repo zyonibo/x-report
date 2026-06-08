@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X Account Report</title>
+</head>
+<body>
+  <h1>Xアカウント送信フォーム</h1>
+
+  <form id="reportForm">
+    <input
+      type="text"
+      id="account"
+      placeholder="@username"
+      required
+    >
+    <button type="submit">送信</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    document.getElementById("reportForm")
+      .addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const account =
+        document.getElementById("account").value;
+
+      const res = await fetch("/api/report", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          account
+        })
+      });
+
+      document.getElementById("status").textContent =
+        res.ok ? "送信完了" : "送信失敗";
+    });
+  </script>
+</body>
+</html>
